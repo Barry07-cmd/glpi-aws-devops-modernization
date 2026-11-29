@@ -27,3 +27,10 @@ module "security" {
   name   = "glpi-dev"
   vpc_id = module.network.vpc_id
 }
+
+module "rds" {
+  source             = "../../modules/rds"
+  name               = "glpi-dev"
+  subnet_ids         = module.network.private_subnet_ids
+  security_group_ids = [module.security.db_sg_id]
+}
