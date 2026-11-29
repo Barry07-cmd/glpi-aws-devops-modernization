@@ -56,6 +56,28 @@ resource "aws_ecs_task_definition" "this" {
     cpu_architecture        = "X86_64"
   }
 
+  volume {
+    name = "glpi-config"
+    efs_volume_configuration {
+      file_system_id     = var.efs_file_system_id
+      transit_encryption = "ENABLED"
+      authorization_config {
+        access_point_id = var.config_access_point_id
+      }
+    }
+  }
+
+  volume {
+    name = "glpi-files"
+    efs_volume_configuration {
+      file_system_id     = var.efs_file_system_id
+      transit_encryption = "ENABLED"
+      authorization_config {
+        access_point_id = var.files_access_point_id
+      }
+    }
+  }
+
   container_definitions = jsonencode([
     {
       name      = "glpi"
@@ -64,6 +86,10 @@ resource "aws_ecs_task_definition" "this" {
 
       portMappings = [
         { containerPort = var.container_port, protocol = "tcp" }
+      ]
+      mountPoints = [
+        { sourceVolume = "glpi-config", containerPath = "/var/www/glpi/config" },
+        { sourceVolume = "glpi-files", containerPath = "/var/www/glpi/files" },
       ]
 
       environment = [
