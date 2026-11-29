@@ -49,3 +49,15 @@ variable "memory" {
   type    = number
   default = 2048
 }
+
+variable "efs_file_system_id" {
+  type = string
+}
+
+variable "config_access_point_id" {
+  type = string
+}
+
+variable "files_access_point_id" {
+  type = string
+}
