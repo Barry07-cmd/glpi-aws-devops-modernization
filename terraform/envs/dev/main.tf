@@ -42,3 +42,15 @@ module "alb" {
   subnet_ids         = module.network.public_subnet_ids
   security_group_ids = [module.security.alb_sg_id]
 }
+
+module "ecs" {
+  source             = "../../modules/ecs"
+  name               = "glpi-dev"
+  image              = "${module.ecr.repository_url}:0.2.0-test"
+  subnet_ids         = module.network.public_subnet_ids
+  security_group_ids = [module.security.ecs_sg_id]
+  target_group_arn   = module.alb.target_group_arn
+  db_host            = module.rds.address
+  db_name            = module.rds.db_name
+  db_secret_arn      = module.rds.master_secret_arn
+}
