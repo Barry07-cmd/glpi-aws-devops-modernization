@@ -21,3 +21,9 @@ module "ecr" {
   name         = "glpi-modernization"
   force_delete = true
 }
+
+module "security" {
+  source = "../../modules/security"
+  name   = "glpi-dev"
+  vpc_id = module.network.vpc_id
+}
