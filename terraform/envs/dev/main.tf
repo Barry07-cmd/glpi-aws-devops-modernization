@@ -34,3 +34,11 @@ module "rds" {
   subnet_ids         = module.network.private_subnet_ids
   security_group_ids = [module.security.db_sg_id]
 }
+
+module "alb" {
+  source             = "../../modules/alb"
+  name               = "glpi-dev"
+  vpc_id             = module.network.vpc_id
+  subnet_ids         = module.network.public_subnet_ids
+  security_group_ids = [module.security.alb_sg_id]
+}
