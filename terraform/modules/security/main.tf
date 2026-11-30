@@ -44,8 +44,9 @@ resource "aws_vpc_security_group_ingress_rule" "ecs_from_alb" {
   from_port                    = var.container_port
   to_port                      = var.container_port
 }
-
-# ECS out: HTTPS (image pull, secrets, logs) and the database
+# Accepted for dev: tasks reach ECR, Secrets Manager and CloudWatch over HTTPS.
+# Without a NAT or VPC endpoints, the only route is the internet. Port 443 only.
+#trivy:ignore:AWS-0104
 resource "aws_vpc_security_group_egress_rule" "ecs_https" {
   security_group_id = aws_security_group.ecs.id
   ip_protocol       = "tcp"
