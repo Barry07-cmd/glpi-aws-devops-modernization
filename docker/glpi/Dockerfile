@@ -1,4 +1,4 @@
-FROM php:8.5.13-apache-trixie@sha256:0110f2cd5f4d58417afc7340b22c4ddcce54e970b87c03a6c77259b07b47c325
+FROM php:8.5.13-apache-trixie@sha256:256c25149bca6639f538ece3c5dda90684409227dec546b87ca174950569b8f1
 
 LABEL org.opencontainers.image.title="GLPI AWS Modernization"
 LABEL org.opencontainers.image.description="Unofficial GLPI container for automated cloud deployments"
@@ -11,6 +11,9 @@ ENV TZ=UTC
 WORKDIR /var/www/glpi
 
 # Install system dependencies and PHP extensions
+# Base image still ships the vulnerable libzstd1 (CVE-2026-124851). Upgrade only this package; remove once the base image catches up.
+RUN apt-get update && apt-get install -y --no-install-recommends --only-upgrade libzstd1 && rm -rf /var/lib/apt/lists/*
+
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libfreetype6-dev \
     libjpeg62-turbo-dev \
