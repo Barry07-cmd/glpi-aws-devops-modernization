@@ -19,7 +19,9 @@ resource "aws_internet_gateway" "this" {
 
   tags = { Name = "${var.name}-igw" }
 }
-
+# Accepted for dev: no NAT gateway to save cost, tasks need public IPs to reach ECR.
+# Inbound is still limited to the ALB by the ECS security group.
+#trivy:ignore:AWS-0164
 resource "aws_subnet" "public" {
   count                   = 2
   vpc_id                  = aws_vpc.this.id

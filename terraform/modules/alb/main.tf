@@ -1,9 +1,12 @@
+# Accepted for dev: the ALB is the intentional public entry point.
+#trivy:ignore:AWS-0053
 resource "aws_lb" "this" {
-  name               = "${var.name}-alb"
-  load_balancer_type = "application"
-  internal           = false
-  security_groups    = var.security_group_ids
-  subnets            = var.subnet_ids
+  name                       = "${var.name}-alb"
+  load_balancer_type         = "application"
+  internal                   = false
+  security_groups            = var.security_group_ids
+  subnets                    = var.subnet_ids
+  drop_invalid_header_fields = true
 }
 
 resource "aws_lb_target_group" "this" {
@@ -22,7 +25,8 @@ resource "aws_lb_target_group" "this" {
     unhealthy_threshold = 3
   }
 }
-
+# Accepted for dev: HTTPS needs a domain + ACM certificate. Production TODO.
+#trivy:ignore:AWS-0054
 resource "aws_lb_listener" "http" {
   load_balancer_arn = aws_lb.this.arn
   port              = 80
