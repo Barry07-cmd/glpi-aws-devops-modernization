@@ -17,7 +17,7 @@ resource "aws_iam_role" "github_ci" {
       Condition = {
         StringEquals = {
           "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
-          "token.actions.githubusercontent.com:sub" = "repo:Barry07-cmd/glpi-aws-devops-modernization:ref:refs/heads/main"
+          "token.actions.githubusercontent.com:sub" = "repo:Barry07-cmd@219419144/glpi-aws-devops-modernization@1460551185:ref:refs/heads/main"
         }
       }
     }]
